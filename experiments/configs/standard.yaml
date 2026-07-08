@@ -1,0 +1,40 @@
+# HFE Experiment Configuration — Standard
+# Phase space dimension D = 2^20 = 1,048,576
+
+phase_space:
+  dimension: 1048576           # D = 2^20
+  dtype: float32               # phase space precision
+  geometry: euclidean          # base metric (may extend to symplectic)
+  device: cuda:0
+
+holographizer:
+  source_model: Qwen/Qwen2.5-7B-Instruct
+  probe_set_size: 100000       # number of synthetic probes for holographization
+  probe_lengths: [4, 16, 64, 256, 1024, 4096]
+  interference_resolution: 1024  # discretization of interference recording
+  output_hologram: ./holograms/qwen7b.hfe
+
+interference:
+  kernel_type: rbf             # radial basis function kernel
+  kernel_params:
+    sigma: 1.0                 # kernel width
+  propagation_order: 2         # order of field state propagation
+  state_decay: 0.995           # exponential decay of accumulated state per token
+
+inference:
+  max_new_tokens: 256
+  temperature: 0.7
+  top_p: 0.9
+  top_k: 50
+
+evaluation:
+  benchmarks: [mmlu, hellaswag, arc_challenge, gsm8k, alpaca_eval]
+  comparison_baselines:
+    - original_model           # same model, standard inference
+    - lora_r8                  # LoRA fine-tuned baseline
+  num_samples: 1000            # per benchmark
+  vram_log_interval_ms: 100    # nvidia-smi polling interval
+
+hardware_target:
+  gpu: gtx_1050                # NVIDIA GTX 1050 (2GB)
+  peak_vram_budget_mb: 1800    # leave ~200MB for OS/framework overhead

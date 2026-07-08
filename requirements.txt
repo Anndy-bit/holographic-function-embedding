@@ -1,0 +1,25 @@
+# HFE — Holographic Function Embedding
+# Requirements for inference on any GPU (≥2GB VRAM)
+
+# Core (no model weights needed — hologram only)
+numpy>=1.24.0
+scipy>=1.10.0
+torch>=2.0.0   # for phase space operations and GPU acceleration
+sympy>=1.12    # for symbolic field dynamics (optional)
+
+# Hologram construction (offline, one-time on adequate hardware)
+transformers>=4.38.0
+datasets>=2.16.0
+
+# Configuration & utilities
+pyyaml>=6.0
+tqdm>=4.66.0
+
+# Development & testing
+pytest>=7.0
+black>=23.0
+ruff>=0.3.0
+
+# Optional: advanced math
+jax>=0.4.0     # for fast field dynamics on GPU/TPU
+jaxlib>=0.4.0
